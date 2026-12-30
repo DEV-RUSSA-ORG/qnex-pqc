@@ -1,0 +1,17 @@
+# build artifacts
+build/
+*.o
+*.a
+*.so
+*.so.*
+
+# binaries produced by the in-tree build commands
+/test_cert
+/qnex-pqc-pilot
+/qnex-pqcmux
+/qnex-pxd
+
+# editor / OS noise
+*~
+*.swp
+.DS_Store

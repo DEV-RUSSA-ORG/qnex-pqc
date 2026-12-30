@@ -1,0 +1,15 @@
+CERT-PASS det-keygen-1
+CERT-PASS det-keygen-2
+CERT-PASS det-keygen-reproducible-acvp
+CERT-PASS encapsulate
+CERT-PASS decapsulate
+CERT-PASS shared-secret-match
+CERT-PASS fips203-implicit-rejection
+CERT-PASS seal-4k-len
+CERT-PASS open-4k-roundtrip
+CERT-PASS anti-replay-reject-dup-seq1
+CERT-PASS gcm-tampered-tag-rejected
+CERT-PASS out-of-order-window64-accept
+CERT-PASS wrong-psk-hybrid-binding-rejected
+CERT-PASS secure-zero-wipe
+CERT-SUMMARY fail=0

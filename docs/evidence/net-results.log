@@ -1,0 +1,24 @@
+=== QNEX PQC VERIFIED PILOT 2026-12-11T09:11:01Z ===
+TEMP_NFT_HANDLE=26
+--- A. PQC-TUNNEL 192.0.2.2 4K IDLE ---
+CLIENT-RESULT host=192.0.2.2 frame=4096 sec=8 tcp_ms=23.772 hs_ms=28.371 frames=323 bytes=1323008 mbps=1.29 rtt_min_us=22802.6 rtt_avg_us=24825.9 rtt_p50_us=24392.7 rtt_p95_us=27414.4 rtt_p99_us=31402.7 errors=0 injected_neg=2
+CLIENT-OK
+--- B. PQC-TUNNEL 192.0.2.2 4K SERVER-NODE 99% CPU ---
+CLIENT-RESULT host=192.0.2.2 frame=4096 sec=8 tcp_ms=23.015 hs_ms=26.577 frames=325 bytes=1331200 mbps=1.30 rtt_min_us=22747.1 rtt_avg_us=24646.7 rtt_p50_us=24243.7 rtt_p95_us=27741.4 rtt_p99_us=30629.4 errors=0 injected_neg=2
+CLIENT-OK
+--- C. PQC-TUNNEL 192.0.2.2 1400B SERVER-NODE 99% CPU ---
+CLIENT-RESULT host=192.0.2.2 frame=1400 sec=8 tcp_ms=23.030 hs_ms=26.041 frames=332 bytes=464800 mbps=0.45 rtt_min_us=22015.7 rtt_avg_us=24134.0 rtt_p50_us=23684.5 rtt_p95_us=26613.2 rtt_p99_us=29151.7 errors=0 injected_neg=2
+CLIENT-OK
+--- D. WG-DIRECT 198.51.100.2 4K SERVER-NODE 99% CPU ---
+CLIENT-RESULT host=198.51.100.2 frame=4096 sec=8 tcp_ms=22.253 hs_ms=26.214 frames=327 bytes=1339392 mbps=1.31 rtt_min_us=22736.7 rtt_avg_us=24469.9 rtt_p50_us=24099.7 rtt_p95_us=27493.3 rtt_p99_us=29647.5 errors=0 injected_neg=2
+CLIENT-OK
+=== SERVER LOG ===
+PILOT-SERVER-READY port=47100
+SERVER-HS-OK ms=2.354
+SERVER-DONE frames=323 bytes=1323008 bad_tag=1 replay=1 sec=8.068 mbps=1.31
+SERVER-HS-OK ms=1.187
+SERVER-DONE frames=325 bytes=1331200 bad_tag=1 replay=1 sec=8.061 mbps=1.32
+SERVER-HS-OK ms=3.439
+SERVER-DONE frames=332 bytes=464800 bad_tag=1 replay=1 sec=8.037 mbps=0.46
+SERVER-HS-OK ms=2.341
+SERVER-DONE frames=327 bytes=1339392 bad_tag=1 replay=1 sec=8.029 mbps=1.33
