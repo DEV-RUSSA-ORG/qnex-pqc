@@ -1,0 +1,48 @@
+# Build verification log — 2026-12-30
+
+Verified on the QNEX GPU build host (32-core) in rootless podman 4.9.3.
+All build steps ran inside a container; no host state was modified.
+
+## Environment
+
+- Image: `localhost/qnex/rtcore-build:0.15` (Debian 12 toolchain image)
+- gcc (Debian 14.2.0-19) 14.2.0, g++ 14.2.0
+- OpenSSL 3.5.10 (1 Dec 2026) — `OSSL_PKEY_PARAM_ML_KEM_SEED` present,
+  ML-KEM-768 available in the default provider
+- Repo snapshot: `/tmp/qnex-pqc-build` on the host, mounted read-write at `/src`
+- Build script: `scripts/` equivalent heredoc (kept on the build host as
+  `/tmp/qnex-pqc-build/qnex-pqc-build-verify.sh`)
+
+## Results
+
+| Target | Status | Details |
+|--------|--------|---------|
+| `test_cert` (cert unit test, C++20) | **PASS** | `CERT-SUMMARY fail=0` — 14/14 checks (deterministic keygen, encap/decap, FIPS 203 implicit rejection, 4K seal/open, anti-replay, tamper reject, out-of-order window, wrong-PSK reject, secure zero) |
+| `qnex-pqc-pilot` build | **PASS** | gcc -O2, no warnings emitted to log |
+| pilot `selftest` | **PASS** | `SELFTEST-OK mlkem768+aes256gcm` |
+| pilot `micro 200` | **PASS** | keygen avg 85 µs, encap avg 135 µs, decap avg 78 µs, AES-256-GCM 4K seal+open avg 9.1 µs (7.2 Gbit/s), `MICRO-OK` |
+| `qnex-pqcmux` selftest | **PASS** | `NH129-SELFTEST-RESULT frames=400 channels=4 delivered=400 ordered=1 failover_no_loss=1 tamper_rejected=1 speedup=2.90 det=1 result=PASS` |
+| `qnex-pxd` (rt01/fixed snapshot) | **PASS** | built: `gcc -std=gnu11 -O2 -Wall -Wextra -Isrc/cert src/pxd/qnex_pxd.c src/cert/qnex_pqc_cert.c -lcrypto -lpthread` |
+| `qnex-pxd-d5v2` snapshot | **PASS** | same command against `src/pxd/qnex_pxd_d5v2.c` |
+| `gen_node_ek` | **PASS** | built (links against cert library) |
+| `test_ake_integration` | **PASS** | 8/8 `AKE-PASS` checks (positive + substitution/transcript/identity/downgrade/replay negatives) |
+| `src/rtcore/qnex_pqc.c` | **PASS** | compile-only to object file (library fragment without `main`, as documented in `src/rtcore/README.md`) |
+| `test_px_e2e.sh` (pxd end-to-end) | **PASS** | 4/4: FIXED-ORIG ONLINE, ORIG-FIXED ONLINE, FIXED-FIXED ONLINE, BROKEN-FIXED REJECT (regression negative control) — `PXE2E-SUMMARY fails=0` |
+
+## Notes and non-issues
+
+1. **C vs C++ compilation.** Passing `qnex_pqc_cert.c` directly to `g++`
+   fails: the C source uses `goto` across a variable initialization and
+   implicit `void*` → typed pointer conversions. This is expected; the C
+   library must be compiled with a C compiler (`gcc -std=c11 -c`) and only
+   linked with `g++`. The README documents the working sequence.
+2. **px e2e in a generic container.** The e2e script additionally needs
+   `python3` and `ss` (iproute2) and ML-KEM-capable OpenSSL at runtime. In
+   `debian:12-slim` (OpenSSL 3.0.x) the pxd binaries link but the KEM returns
+   `-ENOSYS`, so the run fails — this is the documented OpenSSL < 3.5
+   behaviour, not a code defect. With python3+iproute2 installed into the
+   OpenSSL 3.5 toolchain image the full e2e passes (see table).
+   The script's hardcoded `-static` link was relaxed to dynamic for the
+   container run (Debian's `libssl-dev` ships no static libcrypto).
+3. Warnings: none of the builds produced diagnostics beyond the logs noted
+   above (`-Wall -Wextra` throughout).

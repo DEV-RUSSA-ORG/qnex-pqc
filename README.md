@@ -36,8 +36,10 @@ the KEM entry points return `-ENOSYS` and KEM-dependent tests are skipped
 mkdir -p build
 
 # 1. Certification library unit test (C++20). Prints CERT-PASS / CERT-SUMMARY.
-g++ -std=c++20 -O2 -Wall src/cert/test_qnex_pqc_cert.cpp src/cert/qnex_pqc_cert.c \
-    -o build/test_cert -lcrypto
+#    The C library must be compiled as C (gcc); linking is done with g++.
+gcc -std=c11 -O2 -Wall -c src/cert/qnex_pqc_cert.c -o build/qnex_pqc_cert.o
+g++ -std=c++20 -O2 -Wall -c src/cert/test_qnex_pqc_cert.cpp -o build/test_qnex_pqc_cert.o
+g++ build/test_qnex_pqc_cert.o build/qnex_pqc_cert.o -o build/test_cert -lcrypto
 ./build/test_cert
 
 # 2. Standalone pilot daemon.
