@@ -1,4 +1,4 @@
-# Лабораторные работы: передача информации между клиентами по PQC-каналу QNEX
+# Лабораторные работы: передача информации между клиентами по PQC-каналу qnex-pqc
 
 Цикл лабораторных по репозиторию `qnex-pqc`. Каждая лаба — это обмен
 между **двумя клиентами** (два терминала на одном хосте с `127.0.0.1` —
@@ -23,7 +23,7 @@
 | 01 | [Гибридное выделение ключа ML-KEM-768+PSK](lab-01-hybrid-key.md) | общий секрет KEM + PSK → сессионный ключ | `qnex-pqc-pilot selftest/micro` |
 | 02 | [Защищённый канал AES-256-GCM с анти-replay](lab-02-gcm-channel.md) | 8 сообщений по 4096 байт, эксперимент с повтором фрейма | `qnex-pqc-pilot server/client` |
 | 03 | [Store-and-forward через qnex-pxd](lab-03-pxd-spool.md) | приказы hub→node при недоступности node, доставка после подъёма; PING/PONG | `qnex-pxd hub-server/node-agent` |
-| 04 | [Мультиканальная маршрутизация qnex-pqcmux](lab-04-pqcmux.md) | флот фреймов по K=4 каналам, failover, hash-chain | `qnex-pqcmux` |
+| 04 | [Мультиканальная маршрутизация qnex-pqcmux](lab-04-pqcmux.md) | поток фреймов по K=4 каналам, failover, hash-chain | `qnex-pqcmux` |
 | 05 | [Два клиента через «WAN»: задержки и потери](lab-05-wan-emulation.md) | sealed frames через netem, latency/throughput против netcat-baseline | `qnex-pqc-pilot` + `tc netem` |
 | 06 | [Файловая передача с проверкой целостности](lab-06-file-transfer.md) | файл произвольного размера, сверка SHA-256 | `qnex-pqc-pilot` + `sha256sum` |
 
